@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>洛克王国：世界 - 精灵交易平台</title>
+<style>
+:root{--blue:#4A90E2;--blue-d:#3A80D2;--pink:#F8BBD0;--pk-l:#FCE4EC;--yellow:#FFF59D;--bg:#F9F9F9;--gl:#E0E0E0;--gt:#999;--dk:#333;--red:#FF5252;--grn:#4CAF50;--org:#FF9800;--r:12px;--sh:0 2px 12px rgba(74,144,226,.1)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--dk);max-width:480px;margin:0 auto;min-height:100vh;overflow-x:hidden}
+button{cursor:pointer;border:none;outline:none;font-family:inherit}
+input,textarea,select{font-family:inherit;outline:none}
+.page{display:none;padding-bottom:70px;min-height:100vh;animation:fi .25s}
+.page.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:64px;background:#fff;border-top:1px solid var(--gl);display:flex;justify-content:space-around;align-items:center;z-index:100}
+.ni{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;color:var(--gt);font-size:11px;padding:6px 12px}.ni.act{color:var(--blue)}.ni .ic{font-size:24px}
+.tbar{background:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.sbox{flex:1;display:flex;align-items:center;background:var(--bg);border-radius:20px;padding:8px 14px;gap:6px}
+.sbox input{flex:1;border:none;background:none;font-size:14px}.sbox input::placeholder{color:var(--gt)}
+.bp{width:100%;padding:14px;background:var(--blue);color:#fff;border-radius:var(--r);font-size:16px;font-weight:bold}.bp:hover{background:var(--blue-d)}.bp:disabled{background:var(--gl);color:var(--gt)}
+.bo{padding:10px 20px;background:#fff;color:var(--blue);border:1.5px solid var(--blue);border-radius:var(--r);font-size:14px;font-weight:bold}
+.cd{background:#fff;border-radius:var(--r);padding:14px;margin:10px 16px;box-shadow:var(--sh)}
+.tg{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.tb{background:#E3F2FD;color:var(--blue)}.tp{background:var(--pk-l);color:#E91E63}.tgr{background:#E8F5E9;color:var(--grn)}.to{background:#FFF3E0;color:var(--org)}.tr{background:#FFEBEE;color:var(--red)}
+.av{width:44px;height:44px;border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.es{text-align:center;padding:60px 20px;color:var(--gt)}.es .em{font-size:48px;margin-bottom:12px}
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:var(--dk);color:#fff;padding:10px 24px;border-radius:20px;font-size:14px;z-index:300;opacity:0;transition:opacity .3s;pointer-events:none}.toast.show{opacity:1}
+.mov{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.4);z-index:200;align-items:center;justify-content:center}.mov.show{display:flex}
+.mo{background:#fff;border-radius:16px;padding:24px;width:85%;max-width:380px;text-align:center;animation:mi .25s}
+@keyframes mi{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.mo h3{margin-bottom:12px}.mo p{color:var(--gt);font-size:14px;margin-bottom:20px}.mo .br{display:flex;gap:10px}.mo .br button{flex:1;padding:12px;border-radius:var(--r);font-size:14px;font-weight:bold}
+</style>
+<style>
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px}
+.qi{background:#fff;border-radius:var(--r);padding:18px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:var(--sh);font-size:13px;font-weight:bold;transition:transform .15s}.qi:hover{transform:scale(1.03)}.qi .qic{font-size:32px}
+.sw{overflow-x:auto;white-space:nowrap;padding:8px 16px;-webkit-overflow-scrolling:touch}.sw::-webkit-scrollbar{display:none}
+.sc{display:inline-block;width:150px;background:#fff;border-radius:var(--r);padding:12px;margin-right:10px;box-shadow:var(--sh);vertical-align:top;white-space:normal;cursor:pointer;transition:transform .15s}.sc:hover{transform:translateY(-2px)}
+.ban{margin:10px 16px;padding:20px;border-radius:var(--r);background:linear-gradient(135deg,#4A90E2,#7B68EE);color:#fff;text-align:center;font-weight:bold;font-size:15px}
+.hg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:8px 16px}
+.hi{background:#fff;border-radius:var(--r);padding:14px 8px;text-align:center;box-shadow:var(--sh);cursor:pointer}
+.st{font-size:16px;font-weight:bold;padding:14px 16px 8px;display:flex;align-items:center;gap:6px}
+.fb{display:flex;gap:8px;padding:10px 16px;overflow-x:auto;align-items:center;background:#fff}.fb::-webkit-scrollbar{display:none}
+.fbn{padding:6px 16px;border-radius:20px;font-size:13px;background:var(--bg);color:var(--dk);white-space:nowrap;border:1.5px solid transparent}.fbn.act{background:#E3F2FD;color:var(--blue);border-color:var(--blue)}
+.fsl{padding:6px 12px;border-radius:20px;font-size:13px;background:var(--bg);border:1.5px solid var(--gl);color:var(--dk)}
+.lc{background:#fff;border-radius:var(--r);padding:14px;margin:8px 16px;box-shadow:var(--sh);display:flex;gap:12px;cursor:pointer;transition:transform .15s}.lc:hover{transform:translateY(-1px)}
+.li{font-size:36px;width:50px;height:50px;display:flex;align-items:center;justify-content:center;background:var(--bg);border-radius:12px;flex-shrink:0}
+.lb{flex:1;min-width:0}.lt{font-size:15px;font-weight:bold;display:flex;align-items:center;gap:6px}.lm{font-size:12px;color:var(--gt);margin-top:4px;display:flex;gap:8px;flex-wrap:wrap}.lp{font-size:16px;font-weight:bold;color:var(--blue);margin-top:4px}
+.fab{position:fixed;bottom:80px;right:calc(50% - 220px);width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(74,144,226,.4);z-index:60}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="mov" id="mov"><div class="mo" id="moc"></div></div>
+<div id="p-home" class="page active"></div>
+<div id="p-login" class="page"></div>
+<div id="p-market" class="page"></div>
+<div id="p-pub" class="page"></div>
+<div id="p-detail" class="page"></div>
+<div id="p-chat" class="page"></div>
+<div id="p-chats" class="page"></div>
+<div id="p-order" class="page"></div>
+<div id="p-orders" class="page"></div>
+<div id="p-me" class="page"></div>
+<div id="p-appeal" class="page"></div>
+<nav class="bnav" id="bnav">
+<button class="ni act" data-p="home"><span class="ic">🏠</span>首页</button>
+<button class="ni" data-p="market"><span class="ic">🔍</span>供需</button>
+<button class="ni" data-p="chats"><span class="ic">💬</span>消息</button>
+<button class="ni" data-p="me"><span class="ic">👤</span>我的</button>
+</nav>
+<script>
+const PE={'雪影娃娃':'⛄','极光千兽':'🦁','火神':'🔥','水灵':'💧','冰龙王':'🐉','翼龙':'🦅','音速犬':'🐕','多多':'🐣','迪莫':'✨','瞌睡王':'😴'};
+const PN=Object.keys(PE);
+function ge(n){return PE[n]||'🥚'}
+const DB={u:null,users:[],ls:[],ods:[],chats:{},aps:[],
+init(){this.users=J('ru');this.ls=J('rl');this.ods=J('ro');this.chats=JSON.parse(localStorage.getItem('rc')||'{}');this.aps=J('ra');const uid=localStorage.getItem('ri');if(uid)this.u=this.users.find(u=>u.id===uid);if(!this.ls.length)this.seed()},
+save(){S('ru',this.users);S('rl',this.ls);S('ro',this.ods);localStorage.setItem('rc',JSON.stringify(this.chats));S('ra',this.aps);if(this.u)localStorage.setItem('ri',this.u.id)},
+seed(){const et=['普通蛋','异色蛋','炫彩蛋','完美蛋'],sl=['洛克小天才','精灵猎人Rex','蛋蛋大师','异色收藏家','王国探险者','小洛克冒险'];
+for(let i=0;i<20;i++){const s=Math.random()>.3,p=PN[~~(Math.random()*PN.length)],t=Math.random()>.5?'精灵蛋':'异色精灵';
+this.ls.push({id:'L'+Date.now()+i,tp:s?'sell':'buy',pn:p,pt:t,et:t==='精灵蛋'?et[~~(Math.random()*4)]:'',sh:Math.random()>.5,tl:~~(Math.random()*10)+1,pr:~~(Math.random()*9000)+500,tm:Math.random()>.4?'platform':'face',sn:sl[~~(Math.random()*6)],si:'N'+~~(Math.random()*6),rt:~~(Math.random()*15)+85,tc:~~(Math.random()*200),ds:s?'品质优良，亲代资质好，欢迎咨询~':'急求！价格好商量，有的私聊~',ti:Date.now()-~~(Math.random()*86400000),st:'active'})}
+this.save()}};
+function J(k){return JSON.parse(localStorage.getItem(k)||'[]')}function S(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function $(s){return document.querySelector(s)}function $$(s){return document.querySelectorAll(s)}
+function ta(ts){const d=Date.now()-ts,m=~~(d/6e4),h=~~(d/36e5);return m<1?'刚刚':m<60?m+'分钟前':h<24?h+'小时前':~~(h/24)+'天前'}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2e3)}
+function modal(t,m,bs){let h=`<h3>${t}</h3><p>${m}</p><div class="br">`;bs.forEach(b=>{h+=`<button style="${b.p?'background:var(--blue);color:#fff':'background:var(--bg);color:var(--dk)'}" onclick="${b.a}">${b.t}</button>`});$('#moc').innerHTML=h+'</div>';$('#mov').classList.add('show')}
+function hm(){$('#mov').classList.remove('show')}
+function rl(){if(!DB.u){go('login');toast('请先登录');return false}return true}
+DB.init();
+let cp='home';
+function go(p,d){$$('.page').forEach(x=>x.classList.remove('active'));$('#p-'+p).classList.add('active');$$('.ni').forEach(n=>n.classList.toggle('act',n.dataset.p===p));cp=p;const mp=['home','market','chats','me'];$('#bnav').style.display=mp.includes(p)?'flex':'none';scrollTo(0,0);if(R[p])R[p](d)}
+$$('.ni').forEach(n=>n.addEventListener('click',()=>go(n.dataset.p)));
+const R={};
+/* 首页 */
+R.home=function(){const ls=DB.ls.filter(l=>l.st==='active').sort((a,b)=>b.ti-a.ti);
+const gp={};ls.forEach(l=>{if(!gp[l.pn])gp[l.pn]=[];gp[l.pn].push(l)});
+const hp=Object.entries(gp).sort((a,b)=>b[1].length-a[1].length).slice(0,6);
+let cs=ls.slice(0,10).map(l=>`<div class="sc" onclick="go('detail','${l.id}')"><div style="font-size:36px;text-align:center;margin-bottom:6px">${ge(l.pn)}</div><div style="font-size:14px;font-weight:bold">${l.pn}</div><div><span class="tg ${l.tp==='sell'?'tb':'tp'}">${l.tp==='sell'?'出售':'求购'}</span></div><div style="font-size:15px;font-weight:bold;color:var(--blue);margin-top:4px">${l.pr} 洛克贝</div><div style="font-size:11px;color:var(--gt);margin-top:4px">${l.sn} · ${l.rt}%好评</div></div>`).join('');
+let hh=hp.map(([n,a])=>`<div class="hi" onclick="go('market','${n}')"><div style="font-size:28px">${ge(n)}</div><div style="font-size:12px;font-weight:bold;margin-top:4px">${n}</div><div style="font-size:11px;color:var(--gt)">${a.length}条供需</div></div>`).join('');
+$('#p-home').innerHTML=`<div class="tbar"><div style="font-size:18px;font-weight:bold;color:var(--blue);white-space:nowrap">🥚洛克精灵<span style="color:var(--pink)">交易</span></div><div class="sbox"><span>🔍</span><input id="hs" placeholder="搜索精灵蛋 / 异色精灵" onkeydown="if(event.key==='Enter'){const v=$('#hs').value.trim();if(v)go('market',v)}"></div><button style="position:relative;font-size:24px;background:none;padding:4px" onclick="go('chats')">💬${Object.keys(DB.chats).length?'<span style="position:absolute;top:2px;right:2px;width:8px;height:8px;background:var(--red);border-radius:50%"></span>':''}</button></div>
+<div class="ban">🛡️ 平台担保交易 · 安全有保障<div style="font-size:12px;font-weight:normal;opacity:.85;margin-top:6px">所有交易均由平台担保，确认收货后款项才会划转</div></div>
+<div class="qa"><button class="qi" onclick="if(rl())go('pub','sell')"><span class="qic">🏷️</span>我要卖</button><button class="qi" onclick="if(rl())go('pub','buy')"><span class="qic">📢</span>我要求购</button><button class="qi" onclick="if(rl())go('orders')"><span class="qic">📋</span>我的订单</button><button class="qi" onclick="toast('客服工作时间：9:00-21:00')"><span class="qic">🎧</span>客服中心</button></div>
+<div class="st">✨ 为你匹配的供需</div><div class="sw">${cs}</div>
+<div class="st">🔥 热门精灵交易</div><div class="hg">${hh}</div><div style="height:20px"></div>`};
+
+/* 登录 */
+R.login=function(){let md='login';const el=$('#p-login');
+function rr(){el.innerHTML=`<div style="padding:40px 24px;text-align:center"><button style="position:absolute;top:16px;left:16px;background:none;font-size:24px" onclick="go('home')">←</button><div style="font-size:48px;margin-bottom:8px">🥚</div><div style="font-size:22px;font-weight:bold;color:var(--blue);margin-bottom:4px">洛克精灵交易平台</div><div style="font-size:13px;color:var(--gt);margin-bottom:24px">洛克王国：世界 精灵交易专属平台</div>
+<div style="display:flex;background:var(--bg);border-radius:var(--r);margin-bottom:20px;overflow:hidden"><button style="flex:1;padding:12px;font-size:15px;font-weight:bold;${md==='login'?'background:var(--blue);color:#fff;border-radius:var(--r)':'background:none;color:var(--gt)'}" onclick="md='login';rr()">登录</button><button style="flex:1;padding:12px;font-size:15px;font-weight:bold;${md==='register'?'background:var(--blue);color:#fff;border-radius:var(--r)':'background:none;color:var(--gt)'}" onclick="md='register';rr()">注册</button></div>
+${md==='login'?`<div style="text-align:left"><input style="width:100%;padding:12px 14px;border:1.5px solid var(--gl);border-radius:var(--r);font-size:14px;margin-bottom:12px" id="lph" placeholder="手机号 / 游戏UID"><input style="width:100%;padding:12px 14px;border:1.5px solid var(--gl);border-radius:var(--r);font-size:14px;margin-bottom:12px" id="lpw" type="password" placeholder="密码"><button class="bp" onclick="doL()">登 录</button></div>`:`<div style="text-align:left"><input style="width:100%;padding:12px 14px;border:1.5px solid var(--gl);border-radius:var(--r);font-size:14px;margin-bottom:12px" id="rph" placeholder="手机号"><input style="width:100%;padding:12px 14px;border:1.5px solid var(--gl);border-radius:var(--r);font-size:14px;margin-bottom:12px" id="rpw" type="password" placeholder="设置密码（至少6位）"><input style="width:100%;padding:12px 14px;border:1.5px solid var(--gl);border-radius:var(--r);font-size:14px;margin-bottom:12px" id="rui" placeholder="洛克王国游戏UID"><input style="width:100%;padding:12px 14px;border:1.5px solid var(--gl);border-radius:var(--r);font-size:14px;margin-bottom:12px" id="rnm" placeholder="昵称"><button class="bp" onclick="doR()">注 册</button></div>`}
+<div style="margin-top:24px"><p style="font-size:13px;color:var(--gt);margin-bottom:12px">—— 快捷登录 ——</p><div style="display:flex;justify-content:center;gap:20px"><div style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:var(--sh);background:#fff;cursor:pointer" onclick="ql('微信')">💚</div><div style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:var(--sh);background:#fff;cursor:pointer" onclick="ql('QQ')">💙</div></div></div></div>`}
+rr();window.md=md;window.rr=rr};
+function doL(){const ph=$('#lph').value.trim(),pw=$('#lpw').value;if(!ph||!pw)return toast('请输入手机号和密码');const u=DB.users.find(u=>u.phone===ph||u.uid===ph);if(!u||u.password!==pw)return toast('账号或密码错误');DB.u=u;DB.save();toast('登录成功！');go('home')}
+function doR(){const ph=$('#rph').value.trim(),pw=$('#rpw').value,uid=$('#rui').value.trim(),nm=$('#rnm').value.trim();if(!ph||!pw||!nm)return toast('请填写所有必填项');if(pw.length<6)return toast('密码至少6位');if(DB.users.find(u=>u.phone===ph))return toast('该手机号已注册');const av=['🧑','👦','👧','🧒','🐱','🐶'][~~(Math.random()*6)];const u={id:'U'+Date.now(),name:nm,phone:ph,uid,password:pw,rating:100,trades:0,balance:5000,favs:[],av};DB.users.push(u);DB.u=u;DB.save();toast('注册成功！赠送5000洛克贝');go('home')}
+function ql(t){const nm=t+'用户'+~~(Math.random()*9000+1000);const u={id:'U'+Date.now(),name:nm,phone:'',uid:'',password:'123456',rating:100,trades:0,balance:5000,favs:[],av:'🧑'};DB.users.push(u);DB.u=u;DB.save();toast(t+'登录成功！');go('home')}
+
+/* 供需市场 */
+R.market=function(f){let tf='all',pf=typeof f==='string'?f:'',sb='time';
+function rr(){let it=DB.ls.filter(l=>l.st==='active');if(tf==='sell')it=it.filter(l=>l.tp==='sell');if(tf==='buy')it=it.filter(l=>l.tp==='buy');if(pf)it=it.filter(l=>l.pn.includes(pf)||l.pt.includes(pf));if(sb==='time')it.sort((a,b)=>b.ti-a.ti);if(sb==='pa')it.sort((a,b)=>a.pr-b.pr);if(sb==='pd')it.sort((a,b)=>b.pr-a.pr);
+const pns=[...new Set(DB.ls.map(l=>l.pn))];
+let lh=it.map(l=>`<div class="lc" onclick="go('detail','${l.id}')"><div class="li">${ge(l.pn)}</div><div class="lb"><div class="lt">${l.pn} <span class="tg ${l.tp==='sell'?'tb':'tp'}">${l.tp==='sell'?'出售':'求购'}</span></div><div class="lm"><span>${l.pt}</span>${l.et?'<span>'+l.et+'</span>':''}<span>天分${l.tl}级</span><span>${l.tm==='platform'?'🛡️担保':'🤝面交'}</span></div><div class="lp" ${l.tp==='buy'?'style="color:var(--red)"':''}>${l.tp==='buy'?'期望 ':''}${l.pr} 洛克贝</div><div class="lm"><span>${l.sn}</span><span>⭐${l.rt}%</span><span>${ta(l.ti)}</span></div></div></div>`).join('');
+if(!it.length)lh='<div class="es"><div class="em">🔍</div>暂无匹配供需</div>';
+$('#p-market').innerHTML=`<div class="tbar"><div style="font-size:16px;font-weight:bold">🔍 供需市场</div><div class="sbox"><input id="ms" placeholder="搜索精灵" value="${pf}" onkeydown="if(event.key==='Enter'){pf=$('#ms').value.trim();rr()}"></div></div>
+<div class="fb"><button class="fbn ${tf==='all'?'act':''}" onclick="tf='all';rr()">全部</button><button class="fbn ${tf==='sell'?'act':''}" onclick="tf='sell';rr()">出售</button><button class="fbn ${tf==='buy'?'act':''}" onclick="tf='buy';rr()">求购</button>
+<select class="fsl" onchange="pf=this.value;rr()"><option value="">全部精灵</option>${pns.map(n=>`<option value="${n}" ${pf===n?'selected':''}>${n}</option>`).join('')}</select>
+<select class="fsl" onchange="sb=this.value;rr()"><option value="time">最新</option><option value="pa">价格↑</option><option value="pd">价格↓</option></select></div>
+${lh}<button class="fab" onclick="if(rl())go('pub')">＋</button>`;
+window.tf=tf;window.pf=pf;window.sb=sb;window.rr=rr}rr()};
+
+/* 发布 */
+R.pub=function(m){let pt=m==='buy'?'buy':'sell';
+function rr(){$('#p-pub').innerHTML=`<div class="tbar"><button style="background:none;font-size:22px" onclick="go('market')">←</button><div style="flex:1;font-weight:bold;font-size:16px">发布供需</div></div>
+<div style="display:flex;background:var(--bg);border-radius:var(--r);margin:10px 16px;overflow:hidden"><button style="flex:1;padding:12px;text-align:center;font-size:14px;font-weight:bold;${pt==='sell'?'background:var(--blue);color:#fff;border-radius:var(--r)':'background:none;color:var(--gt)'}" onclick="pt='sell';rr()">🏷️ 卖家发布</button><button style="flex:1;padding:12px;text-align:center;font-size:14px;font-weight:bold;${pt==='buy'?'background:var(--blue);color:#fff;border-radius:var(--r)':'background:none;color:var(--gt)'}" onclick="pt='buy';rr()">📢 买家求购</button></div>
+<div style="padding:0 16px;margin-bottom:14px"><label style="font-size:14px;font-weight:bold;display:block;margin-bottom:6px"><span style="color:var(--red)">*</span> 精灵品种</label><select style="width:100%;padding:12px;border:1.5px solid var(--gl);border-radius:var(--r);font-size:14px" id="pp"><option value="">请选择</option>${PN.map(n=>`<option value="${n}">${ge(n)} ${n}</option>`).join('')}</select></div>
+<div style="padding:0 16px;margin-bottom:14px"><label style="font-size:14px;font-weight:bold;display:block;margin-bottom:6px"><span style="color:var(--red)">*</span> 交易类型</label><select style="width:100%;padding:12px;border:1.5px solid var(--gl);border-radius:var(--r);font-size:14px" id="ppt"><option value="精灵蛋">精灵蛋</option><option value="异色精灵">异色精灵</option></select></div>
+<div style="padding:0 16px;margin-bottom:14px"><label style="font-size:14px;font-weight:bold;display:block;margin-bottom:6px">蛋类型</label><select style="width:100%;padding:12px;border:1.5px solid var(--gl);border-radius:var(--r);font-size:14px" id="pet"><option>普通蛋</option><option>异色蛋</option><option>炫彩蛋</option><option>完美蛋</option></select></div>
+<div style="display:flex;gap:10px;padding:0 16px;margin-bottom:14px"><div style="flex:1"><label style="font-size:14px;font-weight:bold;display:block;margin-bottom:6px">天分等级</label><select style="width:100%;padding:12px;border:1.5px solid var(--gl);border-radius:var(--r);font-size:14px" id="ptl">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option>${n}</option>`).join('')}</select></div><div style="flex:1"><label style="font-size:14px;font-weight:bold;display:block;margin-bottom:6px"><span style="color:var(--red)">*</span> 价格</label><input style="width:100%;padding:12px;border:1.5px solid var(--gl);border-radius:var(--r);font-size:14px" id="ppr" type="number" placeholder="洛克贝"></div></div>
+<div style="padding:0 16px;margin-bottom:14px"><label style="display:flex;align-items:center;gap:8px;font-size:14px"><input type="checkbox" id="psh" style="width:18px;height:18px;accent-color:var(--blue)"> 是否异色/炫彩</label></div>
+<div style="padding:0 16px;margin-bottom:14px"><label style="font-size:14px;font-weight:bold;display:block;margin-bottom:6px">交易方式</label><div style="display:flex;gap:16px"><label style="display:flex;align-items:center;gap:8px;font-size:14px"><input type="radio" name="tm" value="platform" checked> 🛡️ 平台担保</label><label style="display:flex;align-items:center;gap:8px;font-size:14px"><input type="radio" name="tm" value="face"> 🤝 面交</label></div></div>
+<div style="padding:0 16px;margin-bottom:14px"><label style="font-size:14px;font-weight:bold;display:block;margin-bottom:6px">补充说明</label><textarea style="width:100%;padding:12px;border:1.5px solid var(--gl);border-radius:var(--r);font-size:14px;min-height:70px;resize:vertical" id="pds" placeholder="${pt==='sell'?'如：亲代资质好':'如：急求，价格好商量'}"></textarea></div>
+<div style="padding:0 16px;margin-bottom:20px"><button class="bp" onclick="doPub()">确认发布</button></div>`;
+window.pt=pt;window.rr=rr}rr()};
+function doPub(){const p=$('#pp').value,ptp=$('#ppt').value,pr=parseInt($('#ppr').value),ds=$('#pds').value,tl=parseInt($('#ptl').value),sh=$('#psh').checked,et=ptp==='精灵蛋'?$('#pet').value:'',tm=document.querySelector('input[name=tm]:checked').value;
+if(!p)return toast('请选择精灵');if(!pr||pr<1)return toast('请输入价格');const u=DB.u;
+DB.ls.unshift({id:'L'+Date.now(),tp:pt,pn:p,pt:ptp,et,sh,tl,pr,tm,sn:u.name,si:u.id,rt:u.rating,tc:u.trades,ds:ds||'',ti:Date.now(),st:'active'});DB.save();toast('发布成功！');go('market')}
+
+/* 详情 */
+R.detail=function(id){const l=DB.ls.find(x=>x.id===id);if(!l)return $('#p-detail').innerHTML='<div class="es"><div class="em">😢</div>信息不存在</div>';
+const fv=DB.u&&DB.u.favs&&DB.u.favs.includes(l.id);
+$('#p-detail').innerHTML=`<div class="tbar"><button style="background:none;font-size:22px" onclick="go('market')">←</button><div style="flex:1"></div><button style="background:none;font-size:24px" onclick="tgFav('${l.id}')">${fv?'❤️':'🤍'}</button></div>
+<div style="text-align:center;padding:30px 16px 20px;background:linear-gradient(180deg,#E3F2FD,var(--bg))"><div style="font-size:72px">${ge(l.pn)}</div><div style="font-size:20px;font-weight:bold;margin-top:8px">${l.pn}</div><div style="margin-top:4px"><span class="tg ${l.tp==='sell'?'tb':'tp'}">${l.tp==='sell'?'出售':'求购'}</span></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px 16px"><span class="tg tgr">${l.pt}</span>${l.et?`<span class="tg to">${l.et}</span>`:''}<span class="tg tb">天分${l.tl}级</span>${l.sh?'<span class="tg tp">✨异色</span>':''}<span class="tg ${l.tm==='platform'?'tgr':'to'}">${l.tm==='platform'?'🛡️担保':'🤝面交'}</span></div>
+<div style="text-align:center;font-size:28px;font-weight:bold;color:var(--blue);padding:10px">${l.tp==='buy'?'期望 ':''}${l.pr} 洛克贝</div>
+<div style="padding:12px 16px"><h4 style="font-size:14px;color:var(--gt);margin-bottom:8px">${l.tp==='sell'?'卖家':'买家'}信息</h4><div style="display:flex;align-items:center;gap:12px;background:#fff;border-radius:var(--r);padding:14px;box-shadow:var(--sh)"><div class="av">${ge(l.pn)}</div><div style="flex:1"><div style="font-weight:bold;font-size:15px">${l.sn}</div><div style="font-size:12px;color:var(--gt);margin-top:4px">⭐ ${l.rt}%好评 · ${l.tc}笔交易</div></div></div></div>
+${l.ds?`<div style="padding:12px 16px"><h4 style="font-size:14px;color:var(--gt);margin-bottom:8px">补充说明</h4><p style="font-size:14px;line-height:1.6">${l.ds}</p></div>`:''}
+<div style="padding:12px 16px"><h4 style="font-size:14px;color:var(--gt);margin-bottom:4px">发布时间</h4><p style="font-size:13px;color:var(--gt)">${ta(l.ti)}</p></div>
+<div style="height:70px"></div>
+<div style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;padding:10px 16px;display:flex;gap:10px;box-shadow:0 -2px 10px rgba(0,0,0,.06);z-index:50"><button style="flex:1;padding:14px;border-radius:var(--r);font-size:15px;font-weight:bold;background:var(--bg);color:var(--blue)" onclick="sChat('${l.si}','${l.sn}','${l.id}')">💬 聊天</button><button style="flex:1;padding:14px;border-radius:var(--r);font-size:15px;font-weight:bold;background:var(--blue);color:#fff" onclick="sOrd('${l.id}')">${l.tp==='sell'?'💰 购买':'📝 下单'}</button></div>`};
+function tgFav(id){if(!rl())return;const f=DB.u.favs,i=f.indexOf(id);if(i>=0)f.splice(i,1);else f.push(id);DB.save();toast(i>=0?'取消收藏':'已收藏');go('detail',id)}
+function sChat(ti,tn,li){if(!rl())return;go('chat',{ti,tn,li})}
+function sOrd(li){if(!rl())return;go('order',{ac:'create',li})}
+
+/* 聊天 */
+R.chat=function(d){if(!d)return;const{ti:tid,tn,li:lid}=d;const mi=DB.u?DB.u.id:'g';const ck=[mi,tid].sort().join('_');
+if(!DB.chats[ck])DB.chats[ck]={us:[mi,tid],ns:[DB.u?DB.u.name:'我',tn],ms:[],li:lid};const c=DB.chats[ck];
+function rr(){let mh=c.ms.map(m=>`<div style="max-width:75%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.5;word-break:break-word;align-self:${m.f===mi?'flex-end':'flex-start'};background:${m.f===mi?'var(--blue)':'#fff'};color:${m.f===mi?'#fff':'var(--dk)'};${m.f===mi?'border-bottom-right-radius:4px':'border-bottom-left-radius:4px'}">${m.t}</div>`).join('');
+if(!c.ms.length)mh='<div style="font-size:11px;color:var(--gt);text-align:center;padding:4px">开始聊天吧~ 👋</div>';
+$('#p-chat').innerHTML=`<div style="background:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50;box-shadow:0 1px 4px rgba(0,0,0,.06)"><button style="background:none;font-size:22px" onclick="go('chats')">←</button><div class="av" style="width:36px;height:36px;font-size:16px">💬</div><div style="flex:1;font-weight:bold;font-size:15px">${tn}</div></div>
+<div style="display:flex;gap:6px;padding:6px 16px;overflow-x:auto"><button style="padding:6px 12px;background:var(--bg);border-radius:16px;font-size:12px;white-space:nowrap" onclick="sm('你好，想了解一下~')">你好👋</button><button style="padding:6px 12px;background:var(--bg);border-radius:16px;font-size:12px;white-space:nowrap" onclick="sm('可以便宜点吗？')">砍价💰</button><button style="padding:6px 12px;background:var(--bg);border-radius:16px;font-size:12px;white-space:nowrap" onclick="sm('什么时候方便交易？')">约时间⏰</button><button style="padding:6px 12px;background:var(--bg);border-radius:16px;font-size:12px;white-space:nowrap" onclick="sm('好的没问题！')">OK✅</button></div>
+<div id="cms" style="padding:12px 16px;min-height:calc(100vh - 130px);display:flex;flex-direction:column;gap:10px;padding-bottom:80px">${mh}</div>
+<div style="position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;padding:8px 12px;display:flex;gap:8px;align-items:flex-end;box-shadow:0 -2px 10px rgba(0,0,0,.06);z-index:50"><input id="ci" style="flex:1;padding:10px 14px;border:1.5px solid var(--gl);border-radius:20px;font-size:14px" placeholder="输入消息..." onkeydown="if(event.key==='Enter')sm()"><button style="padding:10px 18px;background:var(--blue);color:#fff;border-radius:20px;font-size:14px;font-weight:bold" onclick="sm()">发送</button></div>`;
+const el=$('#cms');if(el)el.scrollTop=el.scrollHeight}
+window.sm=function(t){const inp=$('#ci');const msg=t||inp.value.trim();if(!msg)return;c.ms.push({f:mi,t:msg,ti:Date.now()});
+setTimeout(()=>{const rps=['好的~','了解了','可以的哦！','稍等一下~','精灵很不错的！','价格可以商量'];c.ms.push({f:tid,t:rps[~~(Math.random()*rps.length)],ti:Date.now()});DB.save();rr()},800+Math.random()*1200);
+DB.save();rr()};rr()};
+
+/* 消息列表 */
+R.chats=function(){const mi=DB.u?DB.u.id:'';const ks=Object.keys(DB.chats);let h='';
+if(!mi||!ks.length){h='<div class="es"><div class="em">💬</div>暂无消息<br><span style="font-size:13px">去供需详情页发起聊天~</span></div>'}
+else{h=ks.filter(k=>k.includes(mi)).map(k=>{const c=DB.chats[k];const oi=c.us[0]===mi?1:0;const lm=c.ms.length?c.ms[c.ms.length-1]:{t:'暂无消息',ti:Date.now()};
+return`<div class="lc" onclick="go('chat',{ti:'${c.us[oi]}',tn:'${c.ns[oi]}',li:'${c.li||''}'})"><div class="av">💬</div><div class="lb"><div class="lt">${c.ns[oi]}</div><div class="lm" style="margin-top:2px">${lm.t.substring(0,30)}</div><div class="lm">${ta(lm.ti)}</div></div></div>`}).join('')}
+$('#p-chats').innerHTML=`<div class="tbar"><div style="font-size:16px;font-weight:bold">💬 消息</div></div>${h}`};
+
+/* 订单 */
+R.order=function(d){if(!d)return;
+if(d.ac==='create'){const l=DB.ls.find(x=>x.id===d.li);if(!l)return;
+$('#p-order').innerHTML=`<div class="tbar"><button style="background:none;font-size:22px" onclick="go('detail','${l.id}')">←</button><div style="flex:1;font-weight:bold;font-size:16px">创建交易订单</div></div>
+<div class="cd"><div style="display:flex;gap:12px;align-items:center"><div style="font-size:36px">${ge(l.pn)}</div><div><div style="font-weight:bold">${l.pn}</div><div style="font-size:13px;color:var(--gt)">${l.pt} ${l.et||''} · 天分${l.tl}级</div></div></div></div>
+<div class="cd"><div style="display:flex;justify-content:space-between"><span style="color:var(--gt)">交易金额</span><span style="font-size:22px;font-weight:bold;color:var(--blue)">${l.pr} 洛克贝</span></div><div style="display:flex;justify-content:space-between;margin-top:10px"><span style="color:var(--gt)">交易方式</span><span>${l.tm==='platform'?'🛡️ 平台担保':'🤝 面交'}</span></div><div style="display:flex;justify-content:space-between;margin-top:10px"><span style="color:var(--gt)">${l.tp==='sell'?'卖家':'买家'}</span><span>${l.sn}</span></div></div>
+<div style="padding:10px 16px;color:var(--red);font-size:13px;text-align:center">🛡️ 平台担保交易，款项暂存平台，确认收货后划转</div>
+<div style="padding:0 16px;margin-bottom:14px"><label style="font-size:14px;font-weight:bold;display:block;margin-bottom:6px">交付说明</label><input style="width:100%;padding:12px;border:1.5px solid var(--gl);border-radius:var(--r);font-size:14px" id="on" placeholder="如：我的世界ID: XXX"></div>
+<div style="padding:0 16px"><button class="bp" onclick="cOrd('${l.id}')">确认下单并付款</button></div>`;return}
+const o=d;const sn={pending:'待付款',paid:'已付款',delivering:'交付中',confirming:'待确认',done:'已完成',cancelled:'已取消'};
+const sc={pending:'var(--org)',paid:'var(--blue)',delivering:'var(--blue)',confirming:'#9C27B0',done:'var(--grn)',cancelled:'var(--gt)'};
+const steps=['创建','付款','交付','确认','完成'];const sm2={pending:1,paid:2,delivering:3,confirming:4,done:5};const cur=sm2[o.st]||0;
+let ph=steps.map((s,i)=>{const idx=i+1;const cls=idx<cur?'done':idx===cur?'active':'';return`<div style="flex:1;text-align:center"><div style="width:24px;height:24px;border-radius:50%;background:${idx<cur?'var(--grn)':idx===cur?'var(--blue)':'var(--gl)'};margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff">${idx<cur?'✓':idx}</div><div style="font-size:11px;color:${idx===cur?'var(--blue)':'var(--gt)'};${idx===cur?'font-weight:bold':''}">${s}</div></div>${i<4?`<div style="flex:.5;height:3px;background:${idx<cur?'var(--grn)':'var(--gl)'}"></div>`:''}`}).join('');
+let ah='';
+if(o.st==='pending')ah=`<button class="bp" onclick="payO('${o.id}')">💰 立即付款</button>`;
+else if(o.st==='paid')ah=`<button class="bp" onclick="dlvO('${o.id}')">📦 确认已交付</button>`;
+else if(o.st==='delivering')ah=`<button class="bp" onclick="cfmO('${o.id}')">✅ 确认收货</button><button class="bo" style="width:100%;margin-top:8px" onclick="go('appeal',{oi:'${o.id}'})">⚠️ 发起申诉</button>`;
+else if(o.st==='done')ah='<div style="text-align:center;color:var(--grn);font-weight:bold;padding:14px">✅ 交易已完成</div>';
+$('#p-order').innerHTML=`<div class="tbar"><button style="background:none;font-size:22px" onclick="go('orders')">←</button><div style="flex:1;font-weight:bold;font-size:16px">订单详情</div></div>
+<div class="cd" style="text-align:center"><div style="font-size:16px;font-weight:bold;color:${sc[o.st]}">${sn[o.st]}</div></div>
+<div style="display:flex;align-items:center;padding:20px 16px">${ph}</div>
+<div class="cd"><div style="display:flex;gap:12px;align-items:center"><div style="font-size:36px">${ge(o.pn)}</div><div><div style="font-weight:bold">${o.pn}</div><div style="font-size:13px;color:var(--gt)">${o.pt}</div></div><div style="margin-left:auto;font-size:18px;font-weight:bold;color:var(--blue)">${o.pr} 洛克贝</div></div></div>
+<div class="cd"><div style="font-size:13px;color:var(--gt)"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>订单号</span><span>${o.id}</span></div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>交易方式</span><span>${o.tm==='platform'?'平台担保':'面交'}</span></div><div style="display:flex;justify-content:space-between"><span>创建时间</span><span>${new Date(o.ti).toLocaleString()}</span></div></div></div>
+<div style="padding:0 16px;margin-top:10px">${ah}</div>`};
+function cOrd(li){const l=DB.ls.find(x=>x.id===li);if(!l)return;const u=DB.u;
+if(u.balance<l.pr)return toast('余额不足！当前'+u.balance+'洛克贝');
+modal('确认下单','支付 '+l.pr+' 洛克贝购买 '+l.pn+'？',[{t:'取消',a:'hm()'},{t:'确认付款',p:1,a:"dcOrd('"+li+"')"}])}
+function dcOrd(li){hm();const l=DB.ls.find(x=>x.id===li);const u=DB.u;u.balance-=l.pr;
+const o={id:'O'+Date.now(),li:li,bi:u.id,si:l.si,pn:l.pn,pt:l.pt,pr:l.pr,tm:l.tm,st:'paid',ti:Date.now(),bn:u.name,sn:l.sn};
+DB.ods.push(o);l.st='sold';DB.save();toast('下单成功！');go('order',o)}
+function payO(id){const o=DB.ods.find(x=>x.id===id);if(o){o.st='paid';DB.save();toast('付款成功');go('order',o)}}
+function dlvO(id){const o=DB.ods.find(x=>x.id===id);if(o){o.st='delivering';DB.save();toast('已标记交付中');go('order',o)}}
+function cfmO(id){modal('确认收货','确认已收到精灵？款项将划转给卖家。',[{t:'取消',a:'hm()'},{t:'确认',p:1,a:"doCfm('"+id+"')"}])}
+function doCfm(id){hm();const o=DB.ods.find(x=>x.id===id);if(o){o.st='done';DB.u.trades++;DB.save();toast('交易完成！');go('order',o)}}
+
+/* 订单列表 */
+R.orders=function(){if(!rl())return;let tab='all';
+function rr(){let it=DB.ods.filter(o=>o.bi===DB.u.id||o.si===DB.u.id);if(tab!=='all')it=it.filter(o=>o.st===tab);it.sort((a,b)=>b.ti-a.ti);
+const sn={pending:'待付款',paid:'已付款',delivering:'交付中',confirming:'待确认',done:'已完成'};
+const stg={pending:'to',paid:'tb',delivering:'tb',confirming:'tp',done:'tgr'};
+let lh=it.map(o=>`<div class="lc" onclick="go('order',DB.ods.find(x=>x.id==='${o.id}'))"><div class="li">${ge(o.pn)}</div><div class="lb"><div class="lt">${o.pn} <span class="tg ${stg[o.st]||''}">${sn[o.st]||o.st}</span></div><div class="lp">${o.pr} 洛克贝</div><div class="lm"><span>${ta(o.ti)}</span></div></div></div>`).join('');
+if(!it.length)lh='<div class="es"><div class="em">📋</div>暂无订单</div>';
+$('#p-orders').innerHTML=`<div class="tbar"><button style="background:none;font-size:22px" onclick="go('me')">←</button><div style="flex:1;font-weight:bold;font-size:16px">我的订单</div></div>
+<div class="fb"><button class="fbn ${tab==='all'?'act':''}" onclick="tab='all';rr()">全部</button><button class="fbn ${tab==='paid'?'act':''}" onclick="tab='paid';rr()">待交付</button><button class="fbn ${tab==='delivering'?'act':''}" onclick="tab='delivering';rr()">交付中</button><button class="fbn ${tab==='done'?'act':''}" onclick="tab='done';rr()">已完成</button></div>${lh}`;
+window.tab=tab;window.rr=rr}rr()};
+
+/* 个人中心 */
+R.me=function(){const u=DB.u;
+if(!u){$('#p-me').innerHTML=`<div style="background:linear-gradient(135deg,var(--pink),#E1BEE7);padding:30px 20px;text-align:center;border-radius:0 0 24px 24px"><div style="font-size:48px;width:72px;height:72px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 10px">👤</div><div style="font-size:18px;font-weight:bold">未登录</div><div style="font-size:13px;opacity:.7;margin-top:4px">登录后体验完整功能</div></div><div style="padding:30px 40px"><button class="bp" onclick="go('login')">立即登录 / 注册</button></div>`;return}
+const oc=DB.ods.filter(o=>o.bi===u.id||o.si===u.id).length;const pc=DB.ls.filter(l=>l.si===u.id).length;const fc=u.favs?u.favs.length:0;
+$('#p-me').innerHTML=`<div style="background:linear-gradient(135deg,var(--pink),#E1BEE7);padding:30px 20px;text-align:center;border-radius:0 0 24px 24px"><div style="font-size:48px;width:72px;height:72px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;box-shadow:0 2px 8px rgba(0,0,0,.1)">${u.av||'🧑'}</div><div style="font-size:18px;font-weight:bold">${u.name}</div><div style="font-size:13px;opacity:.7;margin-top:4px">⭐ ${u.rating}%好评 · ${u.trades}笔交易</div>${u.uid?`<div style="font-size:13px;opacity:.7;margin-top:2px">UID: ${u.uid}</div>`:''}</div>
+<div class="cd" style="margin-top:-10px;display:flex;justify-content:space-around;text-align:center"><div><div style="font-size:20px;font-weight:bold;color:var(--blue)">${u.balance}</div><div style="font-size:12px;color:var(--gt)">洛克贝</div></div><div><div style="font-size:20px;font-weight:bold;color:var(--org)">${oc}</div><div style="font-size:12px;color:var(--gt)">订单</div></div><div><div style="font-size:20px;font-weight:bold;color:var(--pink)">${fc}</div><div style="font-size:12px;color:var(--gt)">收藏</div></div></div>
+<div style="padding:10px 0">
+<div style="display:flex;align-items:center;padding:16px 20px;background:#fff;border-bottom:1px solid var(--bg);gap:12px;cursor:pointer" onclick="go('orders')"><span style="font-size:22px">📋</span><span style="flex:1;font-size:15px">我的订单</span>${oc?`<span style="background:var(--red);color:#fff;font-size:11px;padding:2px 8px;border-radius:10px">${oc}</span>`:''}<span style="color:var(--gt)">›</span></div>
+<div style="display:flex;align-items:center;padding:16px 20px;background:#fff;border-bottom:1px solid var(--bg);gap:12px;cursor:pointer" onclick="go('market')"><span style="font-size:22px">📝</span><span style="flex:1;font-size:15px">我的发布</span><span style="background:var(--blue);color:#fff;font-size:11px;padding:2px 8px;border-radius:10px">${pc}</span><span style="color:var(--gt)">›</span></div>
+<div style="display:flex;align-items:center;padding:16px 20px;background:#fff;border-bottom:1px solid var(--bg);gap:12px;cursor:pointer" onclick="toast('收藏了'+fc+'个精灵')"><span style="font-size:22px">❤️</span><span style="flex:1;font-size:15px">我的收藏</span><span style="color:var(--gt)">›</span></div>
+<div style="display:flex;align-items:center;padding:16px 20px;background:#fff;border-bottom:1px solid var(--bg);gap:12px;cursor:pointer" onclick="toast('余额: ${u.balance} 洛克贝')"><span style="font-size:22px">💰</span><span style="flex:1;font-size:15px">交易钱包</span><span style="color:var(--blue);font-weight:bold;font-size:14px">${u.balance}</span><span style="color:var(--gt)">›</span></div>
+<div style="display:flex;align-items:center;padding:16px 20px;background:#fff;border-bottom:1px solid var(--bg);gap:12px;cursor:pointer" onclick="go('appeal')"><span style="font-size:22px">⚠️</span><span style="flex:1;font-size:15px">申诉中心</span><span style="color:var(--gt)">›</span></div>
+<div style="display:flex;align-items:center;padding:16px 20px;background:#fff;gap:12px;cursor:pointer" onclick="toast('设置功能开发中~')"><span style="font-size:22px">⚙️</span><span style="flex:1;font-size:15px">设置</span><span style="color:var(--gt)">›</span></div>
+</div><button style="display:block;margin:20px auto;padding:14px 60px;background:none;color:var(--red);font-size:15px;font-weight:bold" onclick="doOut()">退出登录</button>`};
+function doOut(){modal('退出登录','确定退出当前账号？',[{t:'取消',a:'hm()'},{t:'退出',p:1,a:'cfmOut()'}])}
+function cfmOut(){hm();DB.u=null;localStorage.removeItem('ri');toast('已退出');go('home')}
+
+/* 申诉 */
+R.appeal=function(d){if(!rl())return;const mo=DB.ods.filter(o=>o.bi===DB.u.id||o.si===DB.u.id);const ma=DB.aps.filter(a=>a.ui===DB.u.id);
+const sn2={submitted:'已受理',processing:'审核中',resolved:'已处理',rejected:'已驳回'};const stg2={submitted:'tb',processing:'to',resolved:'tgr',rejected:'tr'};
+let ah=ma.map(a=>`<div class="cd"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:bold">订单 ${a.oi.substring(0,12)}</span><span class="tg ${stg2[a.st]}">${sn2[a.st]}</span></div><div style="font-size:13px;color:var(--gt);margin-top:6px">${a.tp} · ${ta(a.ti)}</div><div style="font-size:14px;margin-top:6px">${a.ds}</div>${a.rs?`<div style="margin-top:8px;padding:8px;background:var(--bg);border-radius:8px;font-size:13px">平台回复：${a.rs}</div>`:''}</div>`).join('');
+const poi=d&&d.oi?d.oi:'';
+$('#p-appeal').innerHTML=`<div class="tbar"><button style="background:none;font-size:22px" onclick="go('me')">←</button><div style="flex:1;font-weight:bold;font-size:16px">申诉中心</div></div>
+<div class="cd"><div style="font-weight:bold;margin-bottom:10px">发起申诉</div>
+<select style="width:100%;padding:12px;border:1.5px solid var(--gl);border-radius:var(--r);font-size:14px;margin-bottom:10px" id="ao"><option value="">选择关联订单</option>${mo.map(o=>`<option value="${o.id}" ${o.id===poi?'selected':''}>${o.pn} - ${o.pr}洛克贝</option>`).join('')}</select>
+<select style="width:100%;padding:12px;border:1.5px solid var(--gl);border-radius:var(--r);font-size:14px;margin-bottom:10px" id="at"><option>虚假交易</option><option>交付不符</option><option>精灵异常</option><option>其他</option></select>
+<textarea style="width:100%;padding:12px;border:1.5px solid var(--gl);border-radius:var(--r);font-size:14px;min-height:70px;resize:vertical;margin-bottom:10px" id="ad" placeholder="请详细描述申诉原因..."></textarea>
+<button class="bp" onclick="subAp()">提交申诉</button></div>
+${ma.length?`<div class="st">📋 申诉记录</div>${ah}`:''}`};
+function subAp(){const oi=$('#ao').value,tp=$('#at').value,ds=$('#ad').value.trim();if(!oi)return toast('请选择订单');if(!ds)return toast('请描述原因');
+const a={id:'A'+Date.now(),oi,ui:DB.u.id,tp,ds,st:'submitted',ti:Date.now(),rs:''};DB.aps.push(a);DB.save();
+setTimeout(()=>{const x=DB.aps.find(y=>y.id===a.id);if(x){x.st='processing';DB.save();setTimeout(()=>{if(x){x.st='resolved';x.rs='经核实已为您处理，请查收退款。';DB.save()}},5e3)}},3e3);
+toast('申诉已提交');go('appeal')}
+
+/* 初始化 */
+go('home');
+</script>
+</body>
+</html>
